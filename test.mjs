@@ -249,16 +249,18 @@ test('repeat searches reuse rows across modes until expiry or session change', a
     return Response.json({ data: [chat] })
   }, {}, Clock)
   const group = sources.find(source => source.name === 'feishu-chat')
-  const session = {}
-  const ask = (query, scope = session) => group.candidates(scope, { query, signal })
+  const ask = (query, scope = { sessionId: 'a' }) => group.candidates(scope, { query, signal })
   await ask('群:演示')
   const [row] = await ask('摘录:演示')
   assert.equal(JSON.parse(row.value).withExcerpt, true)
   assert.equal(calls, 1)
   now += 15001
   await ask('群:演示')
-  await ask('群:演示', {})
+  await ask('群:演示', { sessionId: 'b' })
   assert.equal(calls, 3)
+  await ask('群:演示', {})
+  await ask('群:演示', {})
+  assert.equal(calls, 5)
 })
 
 test('null chat lists produce normal empty menu states', async () => {

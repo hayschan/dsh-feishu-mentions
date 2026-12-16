@@ -48,7 +48,7 @@
 2. 在 Harness 打开 **插件 → 添加插件**，粘贴下面的地址，点击 **安装 → 立即启用**。
 
    ```text
-   https://github.com/hayschan/dsh-feishu-mentions/releases/download/v0.4.1/dsh-feishu-mentions-0.4.1.tgz
+   https://github.com/hayschan/dsh-feishu-mentions/releases/download/0.5.1/dsh-feishu-mentions-0.5.1.tgz
    ```
 
 3. 打开工作区，输入 `@` 试用。

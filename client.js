@@ -154,9 +154,11 @@ window.__ModuleLoader__.load({
           if (tag && !withExcerpt && tag[1] !== prefix) return []
           const term = (tag ? tag[2] : query).trim()
           signal.throwIfAborted()
-          if (activeSession !== session) {
+          // Harness projects a fresh context for each candidate request.
+          const sessionKey = session?.sessionId ?? session
+          if (activeSession !== sessionKey) {
             recent.clear()
-            activeSession = session
+            activeSession = sessionKey
           }
           try {
             const cached = recent.get(term)
@@ -167,7 +169,7 @@ window.__ModuleLoader__.load({
               if (term) await debounce(signal)
               rows = await request('search', { source, q: term }, signal)
               signal.throwIfAborted()
-              if (activeSession === session) {
+              if (activeSession === sessionKey) {
                 recent.delete(term)
                 if (recent.size >= 32) recent.delete(recent.keys().next().value)
                 recent.set(term, { rows, expires: Date.now() + 15000 })

@@ -2,7 +2,7 @@
 
 ## 安装与更新
 
-已验证的版本为 DeepSeek Harness `0.2.2-rc.5` 和飞书 CLI `1.0.97`。运行 `lark-cli auth status` 可以查看当前登录的用户。搜索和摘录使用这个账号及飞书应用授予的权限。 [安装步骤](../README.md#安装)
+2026-12-16 在本机 [Harness 0.3.0-rc.2](https://github.com/deepseek-ai/DeepSeek-Harness/releases/tag/dsh-v0.3.0-rc.2) 核对了输入框接口。插件 0.5.1 按 sessionId 缓存搜索结果。离线测试使用模拟飞书数据，仍需在桌面端用真实账号复核搜索和摘录。此前已验证的版本为 DeepSeek Harness `0.2.2-rc.5` 和飞书 CLI `1.0.97`。运行 `lark-cli auth status` 可以查看当前登录的用户。搜索和摘录使用这个账号及飞书应用授予的权限。 [安装步骤](../README.md#安装)
 
 - 安装其他版本时，选用对应的 `.tgz` 地址。 [GitHub Releases](https://github.com/hayschan/dsh-feishu-mentions/releases)
 - npm 版上线后，在「插件 → 添加插件」输入 `@hayschan/dsh-feishu-mentions`。从 `.tgz` 迁移时，先到插件页移除旧版，再按包名安装。
